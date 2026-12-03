@@ -8,7 +8,6 @@ public record PostIndexRequestDTO(
         @Max(value = 200000000, message = "허용범위를 초과했습니다.")
         Integer page,
         Integer limit
-//컴퓨터는 0부터 시작임
 ) {
         public PostIndexRequestDTO{
                 page = (page != null) ? page : 0;

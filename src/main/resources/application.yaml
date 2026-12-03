@@ -19,6 +19,7 @@ spring:
   datasource:
     url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
 #   DB_HOST라는 변수명을 가진게 윈도우즈 시스템에 있어야지 가져온다.
+# 데이터 베이스 접속하기 위한 유알엘
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -34,5 +35,6 @@ spring:
 # MyBatis
 mybatis:
   mapper-locations: classpath:mappers/**/*.xml
+#  별두개 = 모든경로 뭐가있든 그 경로 전체, 파일명은 상관없고 xml인것만/ 아무리 깊어져도 5번 디렉토리까지만 하자
   configuration:
     map-underscore-to-camel-case: true
