@@ -24,6 +24,7 @@ public class PostController {
         PostPaginationResponseDTO result = postService.getPagination(postIndexRequestDTO);
         return ResponseEntity
             .status(HttpStatus.OK)
+            // Httpstatus 이것도 이넘객체임
             .body(GlobalResponseDTO.success(result));
     }
 }

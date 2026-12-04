@@ -31,9 +31,16 @@ public class PostService {
         boolean hasNext = pagination.size() > limit;
 
         // int nextOffset = (page + 1) * limit;
-        // List<Post> nextPagination = postMapper.pagination(nextOffset, limit + 1);
-        PostPaginationResponseDTO postPaginationResponseDTO = new PostPaginationResponseDTO(pagination, page, hasNext);
-
-        return postPaginationResponseDTO;
+        // List<Post> nextPagination = postMapper.pagination(nextOffset, limit + 1)
+        // >만약 없는 인덱스를 전달해주면, 예외가 발생한다.
+        // >그래서 마지막 페이지일 경우레는 subList()를 하지 않고, DB 조회 결과를 그대로 사용
+        return PostPaginationResponseDTO.from(
+            hasNext ? pagination.subList(0, limit) : pagination,
+            page,
+            hasNext
+        );
+        //메서드를 인스턴스화 하지 않더라도 바로 사용 가능은 스태틱 특징
+        //모든게 다 있는 데이터를 전달,
+        //팩토리 패턴을 만들어두지 않으면
     }
 }

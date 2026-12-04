@@ -38,3 +38,10 @@ mybatis:
 #  별두개 = 모든경로 뭐가있든 그 경로 전체, 파일명은 상관없고 xml인것만/ 아무리 깊어져도 5번 디렉토리까지만 하자
   configuration:
     map-underscore-to-camel-case: true
+#log
+logging:
+  file:
+    name: logs/error.log
+  level:
+    root: info
+    com.meerkatgram.v1: debug
