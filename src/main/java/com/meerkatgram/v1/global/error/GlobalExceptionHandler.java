@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MultipartException;
 
 @Slf4j
@@ -24,8 +25,9 @@ public class GlobalExceptionHandler {
         //@Request Body가 없거나 JSON형식이 잘못되었을 때 사용
         MultipartException.class,
         //형식이 잘못된 multipart 요청에서 사용
-        org.apache.tomcat.util.http.InvalidParameterException.class
+        org.apache.tomcat.util.http.InvalidParameterException.class,
         //인코딩이 깨졌거나, 파라미터의 개수 초과
+        MethodArgumentTypeMismatchException.class //컨트롤러 메소드의 파라미터에 전달된 값이 기대하는 타입으로 변환하지 못할 경우 발생하는 에러
     })
     // 여러개의 익셉션 객체들을 어떻게 정의 하는가
     // 스프링이 만들어둔 예외 클래스임
