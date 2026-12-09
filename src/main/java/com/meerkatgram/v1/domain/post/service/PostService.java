@@ -26,8 +26,6 @@ public class PostService {
         int offset = page * limit;
 
         List<Post> pagination = postMapper.pagination(offset, limit +1);
-        // 다음 페이지 여부 확인을 위해 limit + 1 해서 조회
-        //조회 결과 개수가 limit보다 클 경우, 다음 페이지 정보가 있다ㅏ.
         boolean hasNext = pagination.size() > limit;
 
         // int nextOffset = (page + 1) * limit;

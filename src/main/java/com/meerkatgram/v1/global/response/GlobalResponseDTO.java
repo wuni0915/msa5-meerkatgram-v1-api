@@ -16,12 +16,12 @@ public record GlobalResponseDTO<T>(
     //정적 팩토리 메소드
     public static <T> GlobalResponseDTO<T> success(T payload){
         return new GlobalResponseDTO<>(SUCCESS_CODE, SUCCESS_MESSAGE, payload);
-    };
+    }
     //정적 메소드는 인스턴스화 하지 않더라도 바로 쓸 수 있는 메서드임
 
     public static GlobalResponseDTO<Void> error (CustomErrorCode customErrorCode){
-        return new GlobalResponseDTO<>(CustomErrorCode.getCode(), customErrorCode.name(), null
-    };
+        return new GlobalResponseDTO<>(customErrorCode.getCode(), customErrorCode.name(), null);
+    }
 }
 
 // public final class GlobalResponseDTO<T> {
