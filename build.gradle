@@ -27,8 +27,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     // Spring Security 로그인 기능에서 사용하는 프레임 워크
-    implementation 'org.springframework.boot:spring-boot-starter-security'
-    testImplementation 'org.springframework.security:spring-security-test'
+//    implementation 'org.springframework.boot:spring-boot-starter-security'
+//    testImplementation 'org.springframework.security:spring-security-test'
 
     // jjwt 인증절차할때 토큰 만들어주는 때에 편한 라이브러리
     implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
