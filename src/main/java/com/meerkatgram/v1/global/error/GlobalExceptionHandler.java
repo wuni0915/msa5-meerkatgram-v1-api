@@ -1,6 +1,7 @@
 package com.meerkatgram.v1.global.error;
 
 import com.meerkatgram.v1.global.error.constant.CustomErrorCode;
+import com.meerkatgram.v1.global.error.custom.BusinessException;
 import com.meerkatgram.v1.global.response.GlobalResponseDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,31 @@ import org.springframework.web.multipart.MultipartException;
 @RestControllerAdvice
 //스프링 부트가 자동으로 글로벌 익셉션 핸들러라고 인식한다.
 public class GlobalExceptionHandler {
+    //없는 게시물에 대한 익셉션 처리를 만듦
+    @ExceptionHandler(
+        BusinessException.class
+    )
+    public ResponseEntity<GlobalResponseDTO<Void>> handle(BusinessException e){
+        /**
+         * meerkatgram 커스텀 예외 처리
+         * @param e BusinessException
+         * @return 응답
+         */
+        //서버의 문제 (5XX)는 운영 설정의 로그에 남겨야 한다.
+        if(e.getCustomErrorCode().getHttpStatus().is5xxServerError()){
+            log.error(e.getMessage());
+        }else {
+            log.debug(e.getMessage(), e);
+        }
+
+        return ResponseEntity
+            .status(e.getCustomErrorCode().getHttpStatus())
+            .body(GlobalResponseDTO.error(e.getCustomErrorCode()));
+    }
+    //------------------------------
+    // 유효성 관련 핸들링
+    //------------------------------
+    // 자바나 스프링이 만들어준건 밑에
     @ExceptionHandler({
         MethodArgumentNotValidException.class,
         //RequestBody DTO객체 내에서 유효성 체크 예외가 발생했을때 사용
@@ -40,4 +66,14 @@ public class GlobalExceptionHandler {
     }
 //최상위 예외 객체인 exception으로 받아올거임
     //다형성을 이용 Exception으로 업캐스팅하는것. 그래서 자식쪽 메서드는 다룰수 없음
+
+    //모든 익셉션은 얘한테 다 걸림
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<GlobalResponseDTO<Void>> otherHandler(Exception e){
+        log.error(e.getMessage(), e);
+
+        return ResponseEntity
+            .status(CustomErrorCode.SYSTEM_ERROR.getHttpStatus())
+            .body(GlobalResponseDTO.error(CustomErrorCode.SYSTEM_ERROR));
+    }
 }
