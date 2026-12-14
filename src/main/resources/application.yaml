@@ -45,3 +45,13 @@ logging:
   level:
     root: info
     com.meerkatgram.v1: debug
+
+# JWT 우리가 만든 커스텀한것...
+jwt:
+  issuer: meerkat@meerkat.kr
+  type: JWT
+  access-token-expiry: 1800000 #단위 -> ms  30분임
+  refresh-token-expiry: 604800000 #단위 ms
+  header-key: Authorizaition
+  schema: Bearer
+  secret: ${JWT_SECRET}
