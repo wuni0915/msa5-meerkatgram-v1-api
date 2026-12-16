@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/posts")
 public class PostController {
     private final PostService postService;
+
+    // @PreAuthorize("isAuthenticated()")
     @GetMapping()
     public ResponseEntity<GlobalResponseDTO<PostPaginationResponseDTO>> index(
         @Valid PostIndexRequestDTO postIndexRequestDTO
