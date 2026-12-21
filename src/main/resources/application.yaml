@@ -57,9 +57,9 @@ jwt:
   secret: ${JWT_SECRET}
 
   # CORS -리스트 작성법
-  cors:
-    allowed-origins:
-      - www.http://localhost:5173
+cors:
+  allowed-origins:
+    - http://localhost:5173
 
   # Cookie
 cookie:
