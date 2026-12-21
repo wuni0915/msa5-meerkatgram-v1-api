@@ -29,6 +29,26 @@
             deleted_at IS NULL
             AND email = #{email}
     </select>
+    <select id="findById" resultMap="userResultMap">
+        SELECT
+            id
+             ,email
+             ,password
+             ,nickname
+             ,provider
+             ,role
+             ,profile
+             ,refresh_token
+             ,is_withdraw
+             ,withdrawn_at
+             ,created_at
+             ,updated_at
+             ,deleted_at
+        FROM users
+        WHERE
+            deleted_at IS NULL
+          AND id = #{id}
+    </select>
 
     <update id="updateRefreshToken">
         UPDATE users
@@ -38,5 +58,15 @@
 
         WHERE
             id = #{id}
+    </update>
+
+    <update id="rotateRefreshToken">
+        UPDATE users
+        SET
+            refresh_token = #{newRefreshToken}
+            , updated_at = NOW()
+        WHERE
+            id = #{id}
+            AND refresh_token = #{oldRefreshToken}
     </update>
 </mapper>
