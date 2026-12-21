@@ -3,9 +3,13 @@ package com.meerkatgram.v1.global.cookie;
 import com.meerkatgram.v1.global.cookie.config.CookieProperties;
 import com.meerkatgram.v1.global.security.jwt.config.JwtProperties;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -23,6 +27,27 @@ public class CookieManager {
             jwtProperties.refreshTokenExpiry() / 1000,
             "/api/auth/reissue-token"
             );
+    }
+
+    //리퀘스트 객체에서 쿠키를 어떻게 가져오는가
+    /**
+     * Request Header에서 리프레시 토큰 쿠키의 값을 추출
+     * @param request
+     * @return 쿠키값(없으면 Optional.empty)
+     * */
+    public Optional<String> getRefreshToken(HttpServletRequest request){
+        //쿠키 존재 여부 체크
+        if(request.getCookies() == null){
+            return Optional.empty();
+        }
+
+        //리프레쉬 토큰 추출 추출과 동시에 리턴/ 배열을 스트링으로 변환해야됨
+        return Arrays.stream(request.getCookies())
+            //Cookie[] 스트림에서 쿠키명이 리프레쉬 토큰 쿠키명과 일치한 쿠키 객체
+            .filter(cookie -> cookie.getName().equals(cookieProperties.refreshTokenName()))
+            .findFirst()
+            .map(Cookie::getValue); // 쿠키 값만 추출
+
     }
     /**
      * 쿠키를 설정하고 Response에 추가
