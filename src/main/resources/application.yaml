@@ -52,7 +52,7 @@ jwt:
   type: JWT
   access-token-expiry: 1800000 #단위 -> ms  30분임
   refresh-token-expiry: 604800000 #단위 ms
-  header-key: Authorizaition
+  header-key: Authorization
   schema: Bearer
   secret: ${JWT_SECRET}
 

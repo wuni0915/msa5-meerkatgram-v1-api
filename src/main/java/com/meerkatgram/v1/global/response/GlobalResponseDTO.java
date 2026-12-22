@@ -19,6 +19,10 @@ public record GlobalResponseDTO<T>(
     }
     //정적 메소드는 인스턴스화 하지 않더라도 바로 쓸 수 있는 메서드임
 
+    public static GlobalResponseDTO<Void> success(){
+        return success(null);
+    }
+
     public static GlobalResponseDTO<Void> error (CustomErrorCode customErrorCode){
         return new GlobalResponseDTO<>(customErrorCode.getCode(), customErrorCode.name(), null);
     }
