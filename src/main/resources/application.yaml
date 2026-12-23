@@ -1,3 +1,77 @@
+server:
+  port: ${APP_PORT}
+
 spring:
   application:
     name: msa5-meerkatgram-v1-api
+    version: v1
+  web:
+    error:
+      include-stacktrace: always
+      include-message: always
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+  # DB
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+#   DB_HOST라는 변수명을 가진게 윈도우즈 시스템에 있어야지 가져온다.
+# 데이터 베이스 접속하기 위한 유알엘
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+  # 스키마(db/schema)와 샘플 데이터(db/dummy)는 직접 실행 (SQL 자동 실행 사용 안 함)
+  sql:
+    init:
+      mode: never
+
+# MyBatis
+mybatis:
+  mapper-locations: classpath:mappers/**/*.xml
+#  별두개 = 모든경로 뭐가있든 그 경로 전체, 파일명은 상관없고 xml인것만/ 아무리 깊어져도 5번 디렉토리까지만 하자
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#log
+logging:
+  file:
+    name: logs/error.log
+  level:
+    root: info
+    com.meerkatgram.v1: debug
+
+# JWT 우리가 만든 커스텀한것...
+jwt:
+  issuer: meerkat@meerkat.kr
+  type: JWT
+  access-token-expiry: 1800000 #단위 -> ms  30분임
+  refresh-token-expiry: 604800000 #단위 ms
+  header-key: Authorization
+  schema: Bearer
+  secret: ${JWT_SECRET}
+
+# CORS -리스트 작성법
+cors:
+  allowed-origins:
+    - http://localhost:5173
+
+  # Cookie
+cookie:
+  secure: false
+  refresh-token-name: refresh-token
+
+# MinIO
+minio:
+  minio-endpoint: https://minio.api.meerkat.p-e.kr
+  minio-bucket: meerkat
+  minio-access-key: ${MINIO_ACCESS_KEY}
+  minio-secret-key: ${MINIO_SECRET_KEY}
+  minio-profile-path: /cwh/profiles
+  minio-image-path: /cwh/posts
